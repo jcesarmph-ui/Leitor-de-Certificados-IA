@@ -1,4 +1,14 @@
-# Leitor de Certificados com IA
+<p align="center">
+  <b>🌐 Choose your language · Escolha o idioma</b><br/><br/>
+  <img src="https://img.shields.io/badge/✓_English-current-1F6FEB?style=for-the-badge" alt="English (current)"/>
+  <a href="README.pt-BR.md">
+    <img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/>
+  </a>
+</p>
+
+---
+
+# AI Certificate Reader
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -14,564 +24,563 @@
   <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code"/>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/área-metrologia_e_qualidade-blue?style=flat-square" alt="Área"/>
-  <img src="https://img.shields.io/badge/tipo-machine_learning-purple?style=flat-square" alt="Tipo"/>
-  <img src="https://img.shields.io/badge/dados-100%25_fictícios-brightgreen?style=flat-square" alt="Dados"/>
-  <img src="https://img.shields.io/badge/custo-gratuito_e_local-success?style=flat-square" alt="Custo"/>
-  <img src="https://img.shields.io/badge/status-em_uso_no_sistema_de_calibração-brightgreen?style=flat-square" alt="Versão"/>
-  <img src="https://img.shields.io/badge/idioma-pt--BR-green?style=flat-square" alt="Idioma"/>
+  <img src="https://img.shields.io/badge/area-metrology_and_quality-blue?style=flat-square" alt="Area"/>
+  <img src="https://img.shields.io/badge/type-machine_learning-purple?style=flat-square" alt="Type"/>
+  <img src="https://img.shields.io/badge/data-100%25_fictitious-brightgreen?style=flat-square" alt="Data"/>
+  <img src="https://img.shields.io/badge/cost-free_and_local-success?style=flat-square" alt="Cost"/>
+  <img src="https://img.shields.io/badge/status-in_use_in_the_calibration_system-brightgreen?style=flat-square" alt="Status"/>
+  <img src="https://img.shields.io/badge/app_language-Portuguese-green?style=flat-square" alt="App language"/>
 </p>
 
 <p align="center">
-  Projeto de estudo de <b>machine learning</b>: um modelo que lê <b>certificados de calibração em
-  PDF</b> — digitais ou escaneados —, encontra os dados importantes e confere se o instrumento está
-  dentro da tolerância do plano de calibração, considerando a incerteza de medição.
+  <b>Machine learning</b> study project: a model that reads <b>calibration certificates in PDF</b> (digital or
+  scanned), finds the important data and checks whether the instrument is within the calibration plan's
+  tolerance, taking measurement uncertainty into account.
 </p>
 
 <p align="center">
-  ✅ <b>Em funcionamento</b> dentro do <a href="https://github.com/jcesarmph-ui/SistemaCalibracao">Sistema
-  de Gestão de Calibração</a> (versão 1.4.0): ao registrar uma calibração, o botão
-  <b>"Preencher os pontos com IA"</b> lê o certificado e preenche os pontos sozinho — a pessoa
-  confere e salva.
+  ✅ <b>In operation</b> inside the <a href="https://github.com/jcesarmph-ui/SistemaCalibracao">Calibration
+  Management System</a> (version 1.4.0): when a calibration is recorded, the <b>"Fill in the points with AI"</b>
+  button reads the certificate and fills in the points automatically; the user checks and saves.
 </p>
 
 <p align="center">
-  <a href="#-visão-geral">Visão Geral</a> •
-  <a href="#-telas">Telas</a> •
-  <a href="#-como-vai-funcionar">Como vai funcionar</a> •
-  <a href="#-dados-fictícios">Dados fictícios</a> •
-  <a href="#-certificados-fictícios">Certificados fictícios</a> •
-  <a href="#-leitura-do-pdf">Leitura do PDF</a> •
+  <a href="#-overview">Overview</a> •
+  <a href="#-screens">Screens</a> •
+  <a href="#-how-it-works">How it works</a> •
+  <a href="#-fictitious-data">Fictitious data</a> •
+  <a href="#-fictitious-certificates">Fictitious certificates</a> •
+  <a href="#️-reading-the-pdf">Reading the PDF</a> •
   <a href="#-machine-learning">Machine learning</a> •
-  <a href="#-conferência-com-o-plano">Conferência</a> •
-  <a href="#-validade-dos-padrões">Padrões</a> •
-  <a href="#-aprendizado-com-o-uso">Aprendizado com o uso</a> •
-  <a href="#️-tecnologias">Tecnologias</a> •
-  <a href="#️-roteiro">Roteiro</a>
+  <a href="#-checking-against-the-plan">Checking</a> •
+  <a href="#-reference-standard-validity">Standards</a> •
+  <a href="#-learning-from-use">Learning from use</a> •
+  <a href="#️-technologies">Technologies</a> •
+  <a href="#️-roadmap">Roadmap</a>
 </p>
 
 ---
 
-## 📌 Visão Geral
+## 📌 Overview
 
-Este projeto nasceu do [**Sistema de Gestão de Calibração**](https://github.com/jcesarmph-ui/SistemaCalibracao),
-um aplicativo desktop em uso corporativo. Lá, cada calibração é digitada à mão a partir do
-certificado do laboratório. A pergunta deste projeto é: **é possível uma IA gratuita, rodando no
-próprio computador, ler o certificado e conferir sozinha?**
+This project grew out of the [**Calibration Management System**](https://github.com/jcesarmph-ui/SistemaCalibracao),
+a desktop application in corporate use. There, each calibration is typed in by hand from the laboratory's
+certificate. This project's question is: **can a free AI, running on the computer itself, read the certificate and
+check it on its own?**
 
-É um projeto para **aprender e mostrar o aprendizado**: cada etapa mede o acerto do modelo e
-registra o que melhorou — mesmo quando ele erra.
+It is a project to **learn and show the learning**: each stage measures the model's accuracy and records what
+improved, even when it gets things wrong.
 
-| ❌ Problema | 💡 Solução | ✅ Resultado esperado |
+> [!NOTE]
+> The certificates and the application interface are in Portuguese, since they come from Brazilian calibration
+> laboratories. Labels from certificates appear below in quotes, with a translation where helpful.
+
+| ❌ Problem | 💡 Solution | ✅ Expected result |
 |---|---|---|
-| Digitar cada ponto do certificado é demorado e sujeito a erro. | Modelo de **machine learning** que encontra nº do certificado, data, laboratório e os pontos medidos. | Dados extraídos automaticamente, com o **acerto medido**. |
-| Certificados chegam em PDF digital **e** escaneado. | Dois caminhos: texto direto do PDF e **OCR** (ler a imagem). | Comparar o acerto de cada tipo. |
-| Conferir a conformidade exige considerar a incerteza (U). | Regra de avaliação: `erro ± U` dentro da tolerância. | Parecer sugerido ponto a ponto. |
-| Um padrão do laboratório vencido invalida a calibração, e isso passa despercebido. | O modelo lê a tabela de **padrões** e a data da calibração. | Padrão vencido no dia da calibração deixa o parecer **pendente**. |
-| IA paga e envio de documentos para a nuvem. | **scikit-learn** e OCR **locais e gratuitos**. | Nenhum dado sai do computador, custo zero. |
+| Typing in every point of the certificate is slow and error-prone. | **Machine learning** model that finds the certificate number, date, laboratory and measured points. | Data extracted automatically, with **measured accuracy**. |
+| Certificates arrive as digital PDFs **and** scans. | Two paths: text straight from the PDF and **OCR** (reading the image). | Compare the accuracy of each type. |
+| Checking conformity requires taking the uncertainty (U) into account. | Evaluation rule: `error ± U` within the tolerance. | Suggested verdict point by point. |
+| An expired laboratory reference standard invalidates the calibration, and that goes unnoticed. | The model reads the **reference standards** table and the calibration date. | A standard expired on the calibration date makes the verdict **pending**. |
+| Paid AI and sending documents to the cloud. | **scikit-learn** and OCR that are **local and free**. | No data leaves the computer, zero cost. |
 
 ```mermaid
 mindmap
-  root((Leitor de Certificados))
-    Dados de treino
-      Certificados fictícios
-      Vários laboratórios inventados
-      Digital e escaneado
-      Gabarito com as respostas
-    Leitura
-      Texto do PDF
+  root((Certificate Reader))
+    Training data
+      Fictitious certificates
+      Several made-up laboratories
+      Digital and scanned
+      Answer key
+    Reading
+      PDF text
       OCR
     Machine learning
       scikit-learn
-      Treino e teste
-      Acerto medido
-    Conferência
-      Tolerância
-      Incerteza U
-      Validade dos padrões
-      Parecer sugerido
+      Train and test
+      Measured accuracy
+    Checking
+      Tolerance
+      Uncertainty U
+      Reference standard validity
+      Suggested verdict
 ```
 
-## 📸 Telas
+## 📸 Screens
 
 > [!NOTE]
-> Todas as fotos usam **certificados, planos e um modelo 100 % fictícios**, criados do zero só
-> para as fotos. Nenhum dado real aparece aqui.
+> All screenshots use **100% fictitious certificates, plans and model**, created from scratch just for the
+> screenshots. No real data appears here.
 
 <p align="center">
-  <img src="docs/telas/01_aprovado.png" alt="Certificado conferido: aprovado" width="100%"/>
-  <br/><i>Certificado nunca visto pelo modelo: cada ponto da tabela ganha um check, e o painel mostra o código achado, a faixa (lida × plano) e a conta erro ± U × tolerância.</i>
+  <img src="docs/telas/01_aprovado.png" alt="Certificate checked: pass" width="100%"/>
+  <br/><i>A certificate the model has never seen: each row of the table gets a check mark, and the panel shows the code found, the range (read × plan) and the error ± U × tolerance calculation.</i>
 </p>
 
 | | |
 |---|---|
-| ![Analisando](docs/telas/02_analisando.png) | ![Conta do ponto](docs/telas/03_conta_do_ponto.png) |
-| *Analisando um escaneado: uma faixa de "raio X" percorre a folha enquanto o OCR lê; é possível cancelar.* | *Clique num ponto: a conta completa e a certeza do modelo em cada número.* |
-| ![Reprovado](docs/telas/04_reprovado_escaneado.png) | ![Corrigir](docs/telas/05_corrigir.png) |
-| *Escaneado com pontos fora da tolerância: ✗ vermelho na folha e na tabela.* | *Modo Corrigir: clicar numa palavra corrige o rótulo ou o texto; o que não pode ser lido (ex.: código a caneta) pode ser digitado à mão.* |
+| ![Analyzing](docs/telas/02_analisando.png) | ![Point calculation](docs/telas/03_conta_do_ponto.png) |
+| *Analyzing a scan: an "X-ray" band sweeps the page while the OCR reads; it can be canceled.* | *Click a point: the full calculation and the model's confidence in each number.* |
+| ![Fail](docs/telas/04_reprovado_escaneado.png) | ![Correct](docs/telas/05_corrigir.png) |
+| *Scan with points outside the tolerance: red ✗ on the page and in the table.* | *Correct mode: clicking a word corrects its label or text; what cannot be read (e.g., a handwritten code) can be typed in by hand.* |
 
 <p align="center">
-  <img src="docs/telas/06_padrao_vencido.png" alt="Padrão vencido" width="100%"/>
-  <br/><i>Versão 0.8.0: os pontos passam, mas um padrão estava vencido no dia da calibração — ✗ vermelho no padrão (folha e caixa "Padrões"), motivo em vermelho e parecer pendente.</i>
+  <img src="docs/telas/06_padrao_vencido.png" alt="Expired reference standard" width="100%"/>
+  <br/><i>Version 0.8.0: the points pass, but a reference standard had expired on the calibration date: red ✗ on the standard (page and "Standards" box), reason in red and verdict pending.</i>
 </p>
 
-## 🧠 Como vai funcionar
+## 🧠 How it works
 
 ```mermaid
 flowchart LR
-    PDF["📄 Certificado<br/>(PDF)"] --> T{"Tem texto?"}
-    T -->|"Sim (digital)"| X["Texto direto"]
-    T -->|"Não (escaneado)"| O["OCR"]
-    X --> M["🤖 Modelo de ML<br/>acha os campos"]
+    PDF["📄 Certificate<br/>(PDF)"] --> T{"Has text?"}
+    T -->|"Yes (digital)"| X["Text directly"]
+    T -->|"No (scanned)"| O["OCR"]
+    X --> M["🤖 ML model<br/>finds the fields"]
     O --> M
-    M --> C["📐 Confere com o plano<br/>erro ± U na tolerância?"]
-    C --> R["✅ / ❌ por ponto"]
+    M --> C["📐 Checks against the plan<br/>error ± U within tolerance?"]
+    C --> R["✅ / ❌ per point"]
 ```
 
-Um modelo de machine learning **aprende com exemplos que têm resposta**. Por isso o projeto começa
-gerando certificados fictícios junto com o **gabarito** (o que o modelo deveria encontrar). Parte
-deles serve para **treinar**; a outra parte, que o modelo nunca viu, serve para **testar** e medir
-o acerto real.
+A machine learning model **learns from examples that have answers**. That is why the project starts by generating
+fictitious certificates together with the **answer key** (what the model should find). Part of them is used to
+**train**; the other part, which the model has never seen, is used to **test** and measure the real accuracy.
 
-## 🔒 Dados fictícios
+## 🔒 Fictitious data
 
 > [!IMPORTANT]
-> Este repositório é público e **não contém nenhum certificado real**. Todos os certificados,
-> laboratórios, instrumentos, números e pessoas que aparecem aqui são **inventados** pelo próprio
-> projeto. Testes com certificados reais acontecem só em ambiente local, fora do repositório, e aqui aparecem apenas
-> os **números de acerto**.
+> This repository is public and **contains no real certificate**. All certificates, laboratories, instruments,
+> numbers and people that appear here are **made up** by the project itself. Tests with real certificates happen
+> only locally, outside the repository, and only the **accuracy figures** appear here.
 
-## 🧾 Certificados fictícios
+## 🧾 Fictitious certificates
 
-O primeiro passo foi construir um **gerador de certificados inventados**: o modelo só aprende com
-exemplos que têm a resposta certa, e certificados reais não podem aparecer aqui. Cada certificado
-gerado sai em **três arquivos**: o PDF **digital**, o mesmo certificado **"escaneado"** e o
-**gabarito**.
+The first step was to build a **generator of made-up certificates**: the model only learns from examples that have
+the right answer, and real certificates cannot appear here. Each generated certificate comes out as **three
+files**: the **digital** PDF, the same certificate **"scanned"** and the **answer key**.
 
-**Cinco laboratórios inventados**, cada um com o seu jeito de montar a folha — para o modelo
-aprender o que cada informação **é**, e não decorar onde ela fica (um **sexto**, com as colunas
-"Erro Máximo" e "Critério de aceitação", entrou na versão 0.7.0):
+**Five made-up laboratories**, each with its own way of laying out the page, so that the model learns what each
+piece of information **is**, rather than memorizing where it sits (a **sixth**, with the "Maximum Error" and
+"Acceptance criterion" columns, was added in version 0.7.0):
 
 <p align="center">
-  <img src="docs/figuras/laboratorios.png" alt="Topo de um certificado fictício de cada um dos cinco laboratórios inventados" width="100%"/>
+  <img src="docs/figuras/laboratorios.png" alt="Top of a fictitious certificate from each of the five made-up laboratories" width="100%"/>
 </p>
 
-| O que muda de um laboratório para outro | Exemplos |
+| What changes from one laboratory to another | Examples |
 |---|---|
-| Nome das informações | "Data da calibração", "Calibrado em", "DATA CALIBRACAO", "Calibration date" |
-| Nome e ordem das colunas | "Valor indicado", "VI", "LEITURA", "Medido" — e a leitura às vezes vem antes do padrão |
-| Formato da data | 09/03/2026 · 9 de março de 2026 · 09.03.2026 · 2026-03-09 · 09/mar/2026 |
-| Números | vírgula ou ponto decimal; erro com ou sem "+"; fator k na tabela ou só na observação |
-| Aparência | três fontes, três cabeçalhos, informações em lista ou em quadro, posição levemente sorteada |
+| Name of each field | "Data da calibração", "Calibrado em", "DATA CALIBRACAO", "Calibration date" |
+| Column names and order | "Valor indicado", "VI", "LEITURA", "Medido" (indicated/read/measured value), and the reading sometimes comes before the reference |
+| Date format | 09/03/2026 · 9 de março de 2026 · 09.03.2026 · 2026-03-09 · 09/mar/2026 |
+| Numbers | decimal comma or point; error with or without "+"; k factor in the table or only in the notes |
+| Appearance | three fonts, three headers, fields as a list or in a box, slightly randomized position |
 
-**Digital × escaneado.** Muitos certificados chegam escaneados: são só uma foto da folha, sem
-texto dentro do PDF. O gerador imita um scanner — folha um pouco torta, ruído do papel, desfoque e
-compressão JPEG — para treinar e medir também a leitura por OCR:
+**Digital × scanned.** Many certificates arrive scanned: they are just a picture of the page, with no text inside
+the PDF. The generator imitates a scanner (slightly skewed page, paper noise, blur and JPEG compression) to also
+train and measure OCR reading:
 
 <p align="center">
-  <img src="docs/figuras/digital_x_escaneado.png" alt="O mesmo certificado fictício na versão digital e na versão escaneada" width="100%"/>
+  <img src="docs/figuras/digital_x_escaneado.png" alt="The same fictitious certificate in the digital and the scanned version" width="100%"/>
 </p>
 
-**O gabarito.** Para cada informação importante, o gabarito guarda **o valor certo e a caixa
-onde ele está na folha** — também na versão torta. É com isso que o modelo vai ser ensinado e
-corrigido:
+**The answer key.** For each important piece of information, the answer key stores **the right value and the box
+where it sits on the page**, also in the skewed version. That is what the model is taught and corrected with:
 
 <p align="center">
-  <img src="docs/figuras/gabarito.png" alt="Certificado escaneado com as caixas do gabarito coloridas por tipo de informação" width="70%"/>
+  <img src="docs/figuras/gabarito.png" alt="Scanned certificate with the answer key boxes colored by type of information" width="70%"/>
 </p>
 
 <details>
-<summary><b>Como o gerador garante que o gabarito está certo</b></summary>
+<summary><b>How the generator guarantees the answer key is right</b></summary>
 
-- Testes automáticos abrem cada PDF digital e conferem que o texto **dentro de cada caixa** é
-  exatamente a resposta anotada.
-- No escaneado, conferem que o PDF **não tem texto nenhum** (só imagem) e que dentro das caixas
-  giradas há tinta — ou seja, elas acompanharam o giro da folha.
-- Pontos coerentes: erro = encontrado − nominal; o primeiro e o último ponto são o começo e o fim
-  da faixa; os do meio são valores "redondos", como num certificado real.
-- Cada certificado tem a sua **semente**: gerar de novo produz exatamente o mesmo arquivo, para
-  repetir treinos e comparar resultados de forma justa.
-- Exemplos prontos (um de cada laboratório) em [`exemplos/`](exemplos/).
+- Automated tests open each digital PDF and check that the text **inside each box** is exactly the annotated
+  answer.
+- For the scanned version, they check that the PDF **has no text at all** (image only) and that there is ink inside
+  the rotated boxes, meaning the boxes followed the page's rotation.
+- Consistent points: error = found − nominal; the first and last points are the start and end of the range; the
+  ones in between are "round" values, as on a real certificate.
+- Each certificate has its own **seed**: generating it again produces exactly the same file, so trainings can be
+  repeated and results compared fairly.
+- Ready-made examples (one per laboratory) in [`exemplos/`](exemplos/).
 
 </details>
 
-## 👁️ Leitura do PDF
+## 👁️ Reading the PDF
 
-A segunda etapa transforma qualquer PDF numa **lista de palavras com posição** (a mesma medida do
-gabarito), igual nos dois casos — assim o machine learning da próxima etapa não precisa saber de
-onde a palavra veio. O programa escolhe o caminho **página por página**:
+The second stage turns any PDF into a **list of words with their positions** (in the same units as the answer
+key), identical in both cases, so the machine learning in the next stage does not need to know where the word came
+from. The program chooses the path **page by page**:
 
-| Caminho | Como lê | Acerto* | Tempo por certificado |
+| Path | How it reads | Accuracy* | Time per certificate |
 |---|---|---|---|
-| 📄 **Digital** | Texto e posição direto de dentro do PDF | **100 %** (1525 de 1525) | 0,01 s |
-| 🖼️ **Escaneado** | **OCR** local (RapidOCR): acha as linhas na imagem e lê as letras | **98,1 %** (1496 de 1525) | cerca de 5 s |
+| 📄 **Digital** | Text and position straight from inside the PDF | **100%** (1,525 of 1,525) | 0.01 s |
+| 🖼️ **Scanned** | Local **OCR** (RapidOCR): finds the lines in the image and reads the letters | **98.1%** (1,496 of 1,525) | about 5 s |
 
-<sub>*Respostas do gabarito lidas sem nenhum erro, em 30 certificados fictícios.</sub>
+<sub>*Answer key items read without any error, on 30 fictitious certificates.</sub>
 
-No OCR cada palavra guarda a **confiança** (verde = certeza alta, amarelo = dúvida, vermelho = pouca
-certeza). Os erros que sobram são quase todos números pequenos da tabela (a vírgula lida como
-apóstrofo) e o nome do laboratório grudado no endereço:
+With OCR, each word keeps its **confidence** (green = high certainty, yellow = doubt, red = low certainty). The
+remaining errors are almost all small numbers in the table (the comma read as an apostrophe) and the laboratory
+name stuck to the address:
 
 <p align="center">
-  <img src="docs/figuras/leitura_ocr.png" alt="Certificado fictício escaneado com o que o OCR leu, colorido pela confiança" width="70%"/>
+  <img src="docs/figuras/leitura_ocr.png" alt="Scanned fictitious certificate with what the OCR read, colored by confidence" width="70%"/>
 </p>
 
 > [!NOTE]
-> Os fictícios são mais limpos que os escaneados reais: num teste com um escaneado real, a
-> confiança média do OCR ficou bem abaixo da dos fictícios. Por isso o gerador imita um scanner
-> mais ruim (150 dpi, mais ruído) e a etapa 5 vai mostrar o acerto real, sem esconder a diferença.
+> The fictitious scans are cleaner than real ones: in a test with a real scan, the average OCR confidence was well
+> below that of the fictitious ones. That is why the generator imitates a worse scanner (150 dpi, more noise), and
+> stage 5 will show the real accuracy, without hiding the difference.
 
 ## 🤖 Machine learning
 
-O modelo recebe a lista de palavras da etapa anterior e aprende a dizer **o que cada palavra é**
-(número do certificado, data, laboratório, valor de cada ponto…). Ele não enxerga a folha: recebe
-**pistas** — como a palavra é escrita, o que há ao lado e em cima (o título da coluna) e o que os
-números fazem na tabela (o *erro* é *encontrado − nominal*, o *nominal* cresce e é "redondo", o *k*
-é o mesmo em todas as linhas). A posição na folha entra só como pista fraca, porque cada laboratório
-monta a folha de um jeito.
+The model receives the list of words from the previous stage and learns to say **what each word is** (certificate
+number, date, laboratory, value of each point…). It does not see the page: it receives **clues**, such as how the
+word is written, what is next to it and above it (the column title) and what the numbers do in the table (the
+*error* is *found − nominal*, the *nominal* increases and is "round", *k* is the same on every row). The position on
+the page is only a weak clue, because each laboratory lays out the page differently.
 
-**Como saber se aprendeu?** Medindo em certificados que o modelo **nunca viu** — e a diferença entre
-as provas é o que mostra se ele entendeu ou decorou:
+**How do we know it learned?** By measuring on certificates the model **has never seen**, and the difference
+between the tests is what shows whether it understood or memorized:
 
-| Prova | Palavras certas | Campos inteiros certos |
+| Test | Correct words | Correct whole fields |
 |---|---|---|
-| Certificados novos de laboratórios já vistos | 100 % | 100 % |
-| 🔎 **Laboratório que o modelo nunca viu** (treina com 4, testa no 5º) | **80,4 %** | **73,2 %** |
-| Escaneado lido por OCR (treino só com o digital) | 99,1 % | 98,1 % |
+| New certificates from laboratories already seen | 100% | 100% |
+| 🔎 **Laboratory the model has never seen** (trains on 4, tests on the 5th) | **80.4%** | **73.2%** |
+| Scan read by OCR (trained on digital only) | 99.1% | 98.1% |
 
-<sub>Média dos 5 laboratórios fictícios; 150 certificados. Campo inteiro certo = todas as palavras
-da caixa do gabarito com o rótulo certo.</sub>
+<sub>Average over the 5 fictitious laboratories; 150 certificates. Whole field correct = every word in the answer
+key box with the right label.</sub>
 
 > [!NOTE]
-> A prova que conta é a do laboratório novo. O primeiro modelo tirava 100 % nos laboratórios que já
-> conhecia e só **76,7 %** das palavras (**54,2 %** dos campos) no laboratório novo: decorava mais do
-> que entendia. As pistas numéricas e de pedaços de letras subiram esse número sem alterar o teste. O
-> que ainda erra é estrutura que nenhum laboratório de treino tinha — a cura é **mais variedade**:
-> cada tipo novo de certificado entra no treino e o modelo é medido de novo.
+> The test that matters is the new laboratory. The first model scored 100% on the laboratories it already knew and
+> only **76.7%** of the words (**54.2%** of the fields) on the new laboratory: it was memorizing more than
+> understanding. The numeric and character-fragment clues raised that number without changing the test. What it
+> still gets wrong are structures no training laboratory had; the cure is **more variety**: each new type of
+> certificate goes into training and the model is measured again.
 
-## ✅ Conferência com o plano
+## ✅ Checking against the plan
 
-Com os campos lidos, o programa acha o instrumento no plano de calibração, calcula o **erro ± U** de
-cada ponto e dá o parecer. A regra é a mesma do sistema de calibração; o plano é lido só para
-consulta. **Na dúvida, o parecer fica "pendente"** — melhor pedir uma conferência do que errar.
-A **faixa** lida também é comparada com a do cadastro (mínimo e máximo): se for diferente, ou se
-não der para comparar, aparece um aviso amarelo — o parecer continua vindo da tolerância.
+With the fields read, the program finds the instrument in the calibration plan, calculates each point's
+**error ± U** and gives the verdict. The rule is the same as in the calibration system; the plan is read for
+reference only. **When in doubt, the verdict stays "pending"**: better to ask for a check than to get it wrong.
+The **range** read is also compared with the one in the registry (minimum and maximum): if it differs, or if it
+cannot be compared, a yellow warning appears; the verdict still comes from the tolerance.
 
 <details>
-<summary><b>Novidades da versão 0.7.0 na conferência</b></summary>
+<summary><b>What's new in version 0.7.0 for checking</b></summary>
 
-- **Comparador cadastro × certificado** no painel Instrumento: código, tipo, fabricante, faixa e
-  resolução lado a lado — check verde quando batem, "não bate" em amarelo quando não. **Só
-  informa**: uma letra lida diferente nunca reprova um certificado.
-- **Critério de aceitação ±** do laboratório comparado com a tolerância do plano: se for
-  diferente, aviso amarelo (o laboratório julgou com outra régua) — o parecer não muda.
-- **Erro ± U igual ao do sistema de calibração**: o lado mais perto da tolerância
-  (erro −1 e U 1 → **−2**, e não 0); "± U" só quando o erro é zero.
-- **Pontos repetidos no plano** (ex.: goniômetro com 0° e 90° em cada quadrante; válvula com três
-  aberturas de 8 bar) casados na ordem com os do certificado.
-- Quando o modelo marca **dois números da mesma linha com o mesmo rótulo**, vale o de maior
-  certeza — e, para o nominal, o que existe no plano.
+- **Registry × certificate comparison** in the Instrument panel: code, type, manufacturer, range and resolution side
+  by side, with a green check when they match and a yellow "does not match" when they don't. **Informational
+  only**: a letter read differently never fails a certificate.
+- The laboratory's **acceptance criterion ±** compared with the plan's tolerance: if different, a yellow warning
+  (the laboratory judged with a different yardstick); the verdict does not change.
+- **Error ± U the same as in the calibration system**: the side closest to the tolerance (error −1 and U 1 → **−2**,
+  not 0); "± U" only when the error is zero.
+- **Repeated points in the plan** (e.g., a protractor with 0° and 90° in each quadrant; a valve with three 8 bar
+  openings) matched in order with those on the certificate.
+- When the model labels **two numbers on the same row with the same label**, the one with the higher confidence
+  wins, and for the nominal, the one that exists in the plan.
 </details>
 
 <details>
-<summary><b>Novidades da versão 0.9.0: conferência de conta e goniômetro</b></summary>
+<summary><b>What's new in version 0.9.0: calculation check and protractor</b></summary>
 
-- **O número só vale se fecha a conta**: o erro tem de bater com "encontrado − nominal" (em
-  qualquer um dos dois sinais — há laboratório que escreve "Instrumento − Padrão") e, quando o
-  certificado traz "Erro Máximo", |erro| + U tem de dar esse valor. Se não fecha nem trocando as
-  colunas, o ponto fica **não avaliado** e o parecer **pendente**: o programa nunca aprova nem
-  reprova com um número que não fecha. Isso corrigiu um goniômetro que saía **reprovado por
-  engano** (o número do quadrante, 1-2-3-4, tinha entrado no lugar do erro).
-- **Graus e minutos**: "14°59'" é lido como ângulo; a conta é feita em graus e a tela mostra igual
-  ao certificado (90°00', erro 0°04').
-- **Código com menos zeros** ("GON-02" × "GON-002") acha o instrumento; se houver dúvida entre
-  dois, vale o único cujo plano tem **os mesmos pontos nominais** do certificado.
-- O programa **treina de novo sozinho** quando o modelo salvo ficou para trás das correções.
-- Muitos avisos ganham **rolagem própria** e não escondem mais a tabela de pontos.
+- **A number only counts if the calculation closes**: the error must match "found − nominal" (with either sign,
+  since some laboratories write "Instrument − Reference") and, when the certificate shows "Maximum Error",
+  |error| + U must equal that value. If it does not close even when swapping the columns, the point is **not
+  evaluated** and the verdict is **pending**: the program never passes or fails with a number that does not close.
+  This fixed a protractor that was **failing by mistake** (the quadrant number, 1-2-3-4, had been read as the error).
+- **Degrees and minutes**: "14°59'" is read as an angle; the calculation is done in degrees and the screen shows
+  it as on the certificate (90°00', error 0°04').
+- **Code with fewer zeros** ("GON-02" × "GON-002") finds the instrument; if two are possible, the only one whose
+  plan has **the same nominal points** as the certificate wins.
+- The program **retrains itself** when the saved model falls behind the corrections.
+- Long lists of warnings get **their own scroll bar** and no longer hide the points table.
 </details>
 
 <details>
-<summary><b>Novidades da versão 0.10.0: registro das análises</b></summary>
+<summary><b>What's new in version 0.10.0: analysis log</b></summary>
 
-- **Registrar**: cada análise pode ser guardada num registro (quem, em qual computador, quando,
-  o que foi lido, o parecer e o que foi corrigido), aberto por um ícone discreto no canto de cima,
-  com **Lixeira** (restaurar ou apagar de vez) e cópia em **planilha**.
-- **A correção só ensina depois de registrada**: um teste ou correção feita por engano não entra
-  no aprendizado; mandar para a Lixeira tira do treino, e o modelo aprende de novo sozinho.
-- **Unidade em cada valor** dos pontos conferidos (mm, °, kgf…), na tabela e no quadrinho de
-  comparação.
-- **Arrastar o PDF** funciona em qualquer ponto da janela, inclusive em cima da folha.
+- **Record**: each analysis can be saved to a log (who, on which computer, when, what was read, the verdict and what
+  was corrected), opened by a discreet icon in the top corner, with a **Recycle bin** (restore or delete
+  permanently) and export to a **spreadsheet**.
+- **A correction only teaches once it is recorded**: a test or a correction made by mistake does not enter the
+  learning; sending it to the Recycle bin removes it from training, and the model relearns on its own.
+- **Unit on each value** of the checked points (mm, °, kgf…), in the table and in the comparison box.
+- **Dragging the PDF** works anywhere in the window, including on top of the page.
 </details>
 
 <details>
-<summary><b>Novidades da versão 0.13.0: pronto para entrar no sistema de calibração</b></summary>
+<summary><b>What's new in version 0.13.0: ready to join the calibration system</b></summary>
 
-- O leitor passa a ser uma **peça do sistema de calibração**: a pessoa lê o certificado,
-  confere e decide, e o sistema **preenche a calibração sozinho**, sem digitar ponto por ponto.
-- Cada ponto conferido sai com a **linha do plano** a que pertence, com o valor encontrado, o
-  erro, a incerteza e o resultado, mais a data, os padrões, a decisão e o PDF carimbado.
-- **Um só aprendizado para todos**: as correções de qualquer pessoa ensinam o mesmo modelo.
+- The reader becomes a **component of the calibration system**: the user reads the certificate, checks it and
+  decides, and the system **fills in the calibration automatically**, without typing point by point.
+- Each checked point comes out with the **plan row** it belongs to, with the value found, the error, the
+  uncertainty and the result, plus the date, the reference standards, the decision and the stamped PDF.
+- **A single learning for everyone**: anyone's corrections teach the same model.
 
 ```mermaid
 flowchart LR
-    S[Sistema de calibração] -- abre o PDF --> L[Leitor]
-    L -- confere e a pessoa decide --> R[Saída: pontos + decisão + PDF]
-    R -- preenche --> S
+    S[Calibration system] -- opens the PDF --> L[Reader]
+    L -- checks and the user decides --> R[Output: points + decision + PDF]
+    R -- fills in --> S
 ```
 </details>
 
 <details>
-<summary><b>Novidades da versão 0.12.0: certificado com mais de uma folha</b></summary>
+<summary><b>What's new in version 0.12.0: certificates with more than one page</b></summary>
 
-- **Lê só as folhas necessárias**: a 1ª sempre; outra folha só entra se trouxer **pontos ou
-  padrões** que faltaram (ex.: a lista de padrões na folha 2). Folha só com notas, observações ou
-  assinatura fica de fora, e o OCR (lento) nem roda nela.
-- As folhas usadas aparecem **uma embaixo da outra** na tela; cabe uma folha, e as outras ficam
-  rolando.
-- O modelo continua olhando **cada folha separada**, do jeito que aprendeu.
-- No PDF registrado, cada check vai para a **folha certa**.
-- **Padrões pela tabela**: o programa acha a coluna "Validade" e só precisa saber **quantos
-  padrões há** (uma linha por padrão) e se **cada validade está em dia** na data da calibração;
-  o código do padrão não importa. Entende também validades como "fev/30" e "02/30".
+- **Reads only the pages needed**: always the 1st; another page is only added if it brings **points or reference
+  standards** that were missing (e.g., the list of standards on page 2). A page with only notes, remarks or a
+  signature is left out, and the (slow) OCR does not even run on it.
+- The pages used appear **one below the other** on screen; one page fits, and the others scroll.
+- The model still looks at **each page separately**, the way it learned.
+- In the recorded PDF, each check mark goes on the **right page**.
+- **Standards from the table**: the program finds the "Validade" (validity) column and only needs to know **how
+  many standards there are** (one row per standard) and whether **each validity is current** on the calibration
+  date; the standard's code does not matter. It also understands validities such as "fev/30" and "02/30".
 
 ```mermaid
 flowchart LR
-    F1[Folha 1] --> P{Faltou ponto<br/>ou padrão?}
-    P -- não --> C[Conferir]
-    P -- sim --> F2[Próxima folha]
-    F2 --> T{Traz o que<br/>faltou?}
-    T -- sim --> J[Junta embaixo] --> P
-    T -- não --> P
+    F1[Page 1] --> P{Point or standard<br/>missing?}
+    P -- no --> C[Check]
+    P -- yes --> F2[Next page]
+    F2 --> T{Does it bring what<br/>was missing?}
+    T -- yes --> J[Append below] --> P
+    T -- no --> P
 ```
 </details>
 
 <details>
-<summary><b>Novidades da versão 0.11.0: aprovação final com carimbo digital</b></summary>
+<summary><b>What's new in version 0.11.0: final approval with a digital stamp</b></summary>
 
-- **O leitor aponta, a pessoa decide**: o programa analisa e avisa toda não conformidade (conta
-  que não fecha, padrão fora do intervalo do plano) e o responsável decide **ao registrar**:
-  **Aprovar certificado** ou **Rejeitar certificado**, informando nome, RE (matrícula) e data.
-- **Carimbo digital** no lugar do carimbo de papel: o mesmo texto ("ESTE CERTIFICADO FOI ANALISADO
-  CRITICAMENTE E CONSIDERADO: ( X ) APROVADO" ou "( X ) REPROVADO"), em alta definição, colocado
-  sozinho num espaço em branco da página. Aprovado: todos os checks ficam verdes; reprovado: os
-  checks ficam como o leitor viu. O PDF original nunca é alterado: o carimbo vai numa cópia.
-- **Os checks da conferência no PDF**: ao registrar, o programa guarda uma cópia do certificado
-  com os mesmos ✓ da tela (informações do instrumento, validade dos padrões e cada ponto), para a
-  auditoria ver exatamente o que foi conferido.
-- O registro guarda o **parecer da IA e a aprovação** separados (quem aprovou, quando, em qual
-  computador); uma decisão feita sem querer pode ser apagada.
-- **Ignorar pendência**: cada aviso amarelo tem o botão "IGNORAR PENDÊNCIA"; com todas ignoradas
-  (e nenhum problema vermelho), o pendente conta como aprovado. O que foi ignorado fica no
-  registro, e é possível desfazer.
-- **Durômetro**: o ponto do plano pode ser um **intervalo numa escala** ("67 a 80 HR15T"); o
-  padrão do certificado tem de estar dentro dele, e cada valor aparece com a sua escala.
+- **The reader points out, the person decides**: the program analyzes and flags every nonconformity (calculation
+  that does not close, standard outside the plan's range) and the person in charge decides **when recording**:
+  **Approve certificate** or **Reject certificate**, entering name, employee ID and date.
+- **Digital stamp** instead of the paper stamp: the same text ("ESTE CERTIFICADO FOI ANALISADO CRITICAMENTE E
+  CONSIDERADO: ( X ) APROVADO" or "( X ) REPROVADO", i.e., "this certificate was critically analyzed and considered
+  approved/rejected"), in high definition, placed automatically in a blank area of the page. Approved: all check
+  marks turn green; rejected: the check marks stay as the reader saw them. The original PDF is never changed: the
+  stamp goes on a copy.
+- **The checks on the PDF**: when recording, the program saves a copy of the certificate with the same ✓ marks
+  shown on screen (instrument information, standard validity and each point), so an audit can see exactly what was
+  checked.
+- The log stores the **AI verdict and the approval** separately (who approved, when, on which computer); a decision
+  made by accident can be deleted.
+- **Ignore pending item**: each yellow warning has an "IGNORE PENDING ITEM" button; with all of them ignored (and no
+  red problem), pending counts as approved. What was ignored stays in the log and can be undone.
+- **Hardness tester**: the plan point can be an **interval on a scale** ("67 a 80 HR15T"); the certificate's
+  reference must be inside it, and each value is shown with its scale.
 </details>
 
-| Prova (150 certificados fictícios) | Pareceres certos | Pendentes | Decisão errada |
+| Test (150 fictitious certificates) | Correct verdicts | Pending | Wrong decision |
 |---|---|---|---|
-| Digital, certificados novos | 30 de 30 | 0 | 0 |
-| Escaneado por OCR | 23 de 30 | 6 | 1 |
-| 🔎 Laboratório nunca visto | de 0 % a 98 % | maioria nos piores casos | 0 |
+| Digital, new certificates | 30 of 30 | 0 | 0 |
+| Scanned via OCR | 23 of 30 | 6 | 1 |
+| 🔎 Laboratory never seen | from 0% to 98% | most in the worst cases | 0 |
 
 > [!NOTE]
-> O modelo não precisa ser especialista em todo tipo de certificado de antemão. A ideia é o
-> **aprendizado com o uso**: certificados reais entram, a pessoa corrige o que foi lido errado e o
-> modelo é retreinado — o acerto sobe com o tempo.
+> The model does not need to be an expert on every kind of certificate in advance. The idea is **learning from
+> use**: real certificates come in, the person corrects what was misread and the model is retrained, so accuracy
+> rises over time.
 
-## 📅 Validade dos padrões
+## 📅 Reference standard validity
 
-Todo certificado lista os **padrões** que o laboratório usou. Se algum estava **vencido no dia da
-calibração**, a medição perde a rastreabilidade, mesmo com todos os pontos dentro da tolerância.
-Na versão **0.8.0** o modelo aprendeu a achar a tabela de padrões (código e validade) e a data
-da calibração, e a conferência olha cada padrão
-([ADR 0010](docs/decisoes/0010-validade-dos-padroes.md)):
+Every certificate lists the **reference standards** the laboratory used. If any was **expired on the calibration
+date**, the measurement loses its traceability, even with every point within tolerance. In version **0.8.0** the
+model learned to find the standards table (code and validity) and the calibration date, and the check looks at each
+standard ([ADR 0010](docs/decisoes/0010-validade-dos-padroes.md), in Portuguese):
 
-| Situação | O que acontece |
+| Situation | What happens |
 |---|---|
-| ✓ Padrão em dia | Verde na folha e na tabela. Validade "07/2026" vale o **mês inteiro** (até 31/07). |
-| ✗ Padrão vencido e pontos aprovados | Parecer **PENDENTE**: alguém olha antes de aceitar. Motivo em vermelho. |
-| ✗ Padrão vencido e pontos reprovados | Continua **REPROVADO**, com os dois motivos em vermelho. |
-| ! Validade ou data não lida | Aviso amarelo dizendo o que conferir e parecer **PENDENTE** (reprovado continua reprovado). |
+| ✓ Standard current | Green on the page and in the table. A validity of "07/2026" covers the **whole month** (until 07/31). |
+| ✗ Standard expired and points passed | Verdict **PENDING**: someone looks before accepting. Reason in red. |
+| ✗ Standard expired and points failed | Stays **FAILED**, with both reasons in red. |
+| ! Validity or date not read | Yellow warning saying what to check and verdict **PENDING** (failed stays failed). |
 
-Os laboratórios reais escrevem essa tabela de formas muito diferentes — e com **armadilhas**: a
-"Validade" do próprio certificado no topo da folha e a "Data da calibração" **do padrão** não
-são o que se procura. Os 6 laboratórios inventados ganharam tabelas de padrões variadas, com as
-mesmas armadilhas, e cerca de 1 em cada 8 com um padrão vencido.
+Real laboratories write this table in very different ways, and with **traps**: the certificate's own "Validity" at
+the top of the page and the standard's own "Calibration date" are not what is being looked for. The 6 made-up
+laboratories got varied standards tables, with the same traps, and about 1 in 8 with an expired standard.
 
-**Medida com certificados fictícios** (150 inventados, plano inventado; o programa sabe a resposta
-certa de cada um):
+**Measured on fictitious certificates** (150 made-up ones, made-up plan; the program knows the right answer for
+each):
 
-| Grupo | Pareceres certos | Decisão errada | Padrões todos certos |
+| Group | Correct verdicts | Wrong decision | All standards correct |
 |---|---|---|---|
-| Digital, laboratórios conhecidos | **29 de 30** (1 pendente) | **0** | **28 de 30** |
-| Escaneado (OCR) | **26 de 30** (4 pendentes) | **0** | 19 de 30 |
-| Laboratório nunca visto (6, um de cada vez) | 73 de 150 (77 pendentes) | **0** | 21 de 150 |
+| Digital, known laboratories | **29 of 30** (1 pending) | **0** | **28 of 30** |
+| Scanned (OCR) | **26 of 30** (4 pending) | **0** | 19 of 30 |
+| Laboratory never seen (6, one at a time) | 73 of 150 (77 pending) | **0** | 21 of 150 |
 
-<sub>Num laboratório nunca visto o modelo quase nunca acha a tabela de padrões. Por isso a
-validade não lida vira **aviso amarelo e parecer PENDENTE**: o programa prefere dizer "confira"
-a aprovar sem saber. Numa 1ª versão ele só avisava, e um certificado com padrão vencido saiu
-aprovado (119 de 150 certos, **1 decisão errada**); com a regra nova, **nenhuma decisão errada**.
-O caminho para tirar os pendentes é o **aprendizado com o uso** (abaixo): com certificados reais
-corrigidos do laboratório principal, os padrões chegam a **100 %**.</sub>
+<sub>On a laboratory it has never seen, the model almost never finds the standards table. That is why an unread
+validity becomes a **yellow warning and a PENDING verdict**: the program would rather say "check this" than approve
+without knowing. In a first version it only warned, and a certificate with an expired standard was approved (119
+of 150 correct, **1 wrong decision**); with the new rule, **no wrong decisions**. The way to clear the pending
+items is **learning from use** (below): with corrected real certificates from the main laboratory, standards reach
+**100%**.</sub>
 
-## 🌱 Aprendizado com o uso
+## 🌱 Learning from use
 
-O modelo não precisa conhecer todo tipo de certificado de antemão. A pessoa abre um certificado
-real, vê o que o programa leu (cada palavra com a **certeza** do modelo), **corrige** o que estiver
-errado e o modelo é **retreinado** com a correção. Cada certificado real corrigido conta como cinco
-fictícios no treino.
+The model does not need to know every kind of certificate in advance. The person opens a real certificate, sees what
+the program read (each word with the model's **confidence**), **corrects** what is wrong and the model is
+**retrained** with the correction. Each corrected real certificate counts as five fictitious ones in training.
 
-**Medido com "deixa um de fora"**: treina sem um certificado real e testa nele. O que importa para
-comparar com o plano — código, faixa e os pontos (nominal, encontrado, erro e incerteza):
+**Measured with "leave one out"**: train without one real certificate and test on it. What matters for comparing
+with the plan: code, range and the points (nominal, found, error and uncertainty):
 
-| Certificados reais corrigidos no treino | Essenciais certos (0.6.0) | "Falsos" (0.6.0) | **Essenciais certos (0.7.0)** | **"Falsos" (0.7.0)** |
+| Corrected real certificates in training | Essential fields correct (0.6.0) | "False positives" (0.6.0) | **Essential fields correct (0.7.0)** | **"False positives" (0.7.0)** |
 |---|---|---|---|---|
-| nenhum (só fictícios) | 70,2 % | 75 | **83,7 %** | 59 |
-| 1 | 83,0 % | 39 | **83,4 %** | 35 |
-| 2 | 89,2 % | 32 | **88,4 %** | 30 |
-| 3 | 91,5 % | 30 | **92,8 %** | 29 |
+| none (fictitious only) | 70.2% | 75 | **83.7%** | 59 |
+| 1 | 83.0% | 39 | **83.4%** | 35 |
+| 2 | 89.2% | 32 | **88.4%** | 30 |
+| 3 | 91.5% | 30 | **92.8%** | 29 |
 
-<sub>Média dos 4 certificados reais, cada um deixado de fora; só os números vão para o GitHub.
-"Falsos" = palavras comuns marcadas como dado, por certificado.</sub>
+<sub>Average over the 4 real certificates, each one left out; only the figures go to GitHub. "False positives" =
+ordinary words labeled as data, per certificate.</sub>
 
-Na **0.7.0** entrou um **sexto laboratório inventado** com as colunas **"Erro Máximo"**
-(|erro| + U) e **"Critério de aceitação ±"**, que o modelo antes confundia com a incerteza, e uma
-pista nova para o modelo: "este número é |erro| + U?". Resultado: com o certificado real dessas
-colunas deixado de fora, o modelo acerta **100 %** delas aprendendo **só com os fictícios** — e
-os essenciais, só com fictícios, subiram de **70,2 % para 83,7 %**
-([ADR 0009](docs/decisoes/0009-erro-maximo-e-criterio-de-aceitacao.md)).
+Version **0.7.0** added a **sixth made-up laboratory** with the **"Maximum Error"** (|error| + U) and **"Acceptance
+criterion ±"** columns, which the model used to confuse with the uncertainty, plus a new clue for the model: "is
+this number |error| + U?". Result: with the real certificate that has these columns left out, the model gets
+**100%** of them right learning **from fictitious data only**, and the essential fields, with fictitious data only,
+rose from **70.2% to 83.7%** ([ADR 0009](docs/decisoes/0009-erro-maximo-e-criterio-de-aceitacao.md), in
+Portuguese).
 
-### 🧪 A prova de que ele aprende (0.9.0, 11 certificados reais)
+### 🧪 Proof that it learns (0.9.0, 11 real certificates)
 
-A pergunta é simples: **quanto mais certificados reais corrigidos, mais ele acerta num certificado
-que nunca viu?** Para responder sem trapaça, cada certificado real é **escondido** do treino e
-usado só como prova; o modelo treina com 0, 1, 2, 4, 8 e 10 dos outros reais e lê o escondido.
-Isso é repetido para cada um e tirada a média.
+The question is simple: **the more corrected real certificates, the better it does on a certificate it has never
+seen?** To answer without cheating, each real certificate is **hidden** from training and used only as the test;
+the model trains with 0, 1, 2, 4, 8 and 10 of the other real ones and reads the hidden one. This is repeated for
+each one and averaged.
 
-Quase todos os certificados do dia a dia vêm de um mesmo laboratório — paquímetros, escala,
-válvula de segurança, goniômetros (um deles em graus e minutos) e um escaneado —, por isso ele
-vem primeiro:
+Almost all day-to-day certificates come from the same laboratory (calipers, ruler, safety valve, protractors, one of
+them in degrees and minutes, and one scan), so it comes first:
 
-| Reais corrigidos no treino | **Essenciais certos** | **Padrões certos** | "Falsos" |
+| Corrected real certificates in training | **Essential fields correct** | **Standards correct** | "False positives" |
 |---|---|---|---|
-| nenhum (só fictícios) | 77,4 % | 74,8 % | 18 |
-| 1 | 84,5 % | 93,5 % | 11 |
-| 2 | 88,2 % | 99,7 % | 8 |
-| 4 | 91,1 % | **100 %** | 4 |
-| 8 | 94,4 % | **100 %** | 2 |
-| 10 | **96,2 %** | **100 %** | **1** |
+| none (fictitious only) | 77.4% | 74.8% | 18 |
+| 1 | 84.5% | 93.5% | 11 |
+| 2 | 88.2% | 99.7% | 8 |
+| 4 | 91.1% | **100%** | 4 |
+| 8 | 94.4% | **100%** | 2 |
+| 10 | **96.2%** | **100%** | **1** |
 
-<sub>Média de 9 certificados reais desse laboratório, cada um escondido do treino (até 6
-combinações sorteadas por quantidade). Só os números vão para o GitHub.</sub>
+<sub>Average over 9 real certificates from that laboratory, each hidden from training (up to 6 random combinations
+per quantity). Only the figures go to GitHub.</sub>
 
 ```mermaid
 xychart-beta
-    title "Essenciais certos x certificados reais corrigidos"
+    title "Essential fields correct x corrected real certificates"
     x-axis ["0", "1", "2", "4", "8", "10"]
-    y-axis "acerto (%)" 70 --> 100
+    y-axis "accuracy (%)" 70 --> 100
     line [77.4, 84.5, 88.2, 91.1, 94.4, 96.2]
 ```
 
-Nos laboratórios que aparecem pouco (um certificado de cada) a curva também sobe: balanças
-**69,6 % → 82,6 %** e durômetro **76,9 % → 94,9 %** nos essenciais. Média dos 11 reais:
-**76,6 % → 94,9 %**.
+For the laboratories that appear rarely (one certificate each) the curve also rises: scales **69.6% → 82.6%** and
+hardness tester **76.9% → 94.9%** on essential fields. Average over the 11 real ones: **76.6% → 94.9%**.
 
-Os primeiros reais dão o maior salto; depois a curva continua subindo, mais devagar. Um exemplo do
-que um único certificado ensina: o goniômetro em **graus e minutos** ("14°59'"), escondido do
-treino, ia de **11 %** com os outros reais; depois que o modelo ganhou a pista "graus e minutos é
-um número", foi para **100 %**.
+The first real certificates give the biggest jump; after that the curve keeps rising, more slowly. An example of
+what a single certificate teaches: the protractor in **degrees and minutes** ("14°59'"), hidden from training, was
+at **11%** with the other real ones; after the model got the clue "degrees and minutes is a number", it went to
+**100%**.
 
 <details>
-<summary>📜 A prova na versão 0.8.0 (5 certificados reais)</summary>
+<summary>📜 The proof in version 0.8.0 (5 real certificates)</summary>
 
+The question is simple: **the more corrected real certificates, the better it does on a certificate it has never
+seen?** To answer without cheating, each real certificate is **hidden** from training and used only as the test;
+the model trains with 0, 1, 2, 3 and 4 of the other real ones and reads the hidden one. This is repeated for each of
+the 5 and averaged.
 
-A pergunta é simples: **quanto mais certificados reais corrigidos, mais ele acerta num certificado
-que nunca viu?** Para responder sem trapaça, cada certificado real é **escondido** do treino e
-usado só como prova; o modelo treina com 0, 1, 2, 3 e 4 dos outros reais e lê o escondido. Isso é
-repetido para cada um dos 5 e tirada a média.
+Almost all day-to-day certificates come from the same laboratory, so it comes first:
 
-Quase todos os certificados do dia a dia vêm de um mesmo laboratório, por isso ele vem primeiro:
-
-| Reais corrigidos no treino | **Essenciais certos** | **Padrões certos** | "Falsos" |
+| Corrected real certificates in training | **Essential fields correct** | **Standards correct** | "False positives" |
 |---|---|---|---|
-| nenhum (só fictícios) | 85,0 % | 87,4 % | 18 |
-| 1 | 91,5 % | 93,8 % | 10 |
-| 2 | 95,0 % | 97,9 % | 4 |
-| 3 | 98,2 % | **100 %** | 3 |
-| 4 | **100 %** | **100 %** | 3 |
+| none (fictitious only) | 85.0% | 87.4% | 18 |
+| 1 | 91.5% | 93.8% | 10 |
+| 2 | 95.0% | 97.9% | 4 |
+| 3 | 98.2% | **100%** | 3 |
+| 4 | **100%** | **100%** | 3 |
 
-<sub>Média de 3 certificados reais desse laboratório (2 digitais e 1 escaneado), cada um escondido do treino. Como são do mesmo laboratório, um ajuda o
-outro — é exatamente o que acontece no uso. Só os números vão para o GitHub.</sub>
+<sub>Average over 3 real certificates from that laboratory (2 digital and 1 scanned), each hidden from training.
+Since they come from the same laboratory, one helps the other, which is exactly what happens in use. Only the
+figures go to GitHub.</sub>
 
 ```mermaid
 xychart-beta
-    title "Essenciais certos x certificados reais corrigidos"
+    title "Essential fields correct x corrected real certificates"
     x-axis ["0", "1", "2", "3", "4"]
-    y-axis "acerto (%)" 80 --> 100
+    y-axis "accuracy (%)" 80 --> 100
     line [85.0, 91.5, 95.0, 98.2, 100]
 ```
 
-Nos laboratórios que aparecem pouco a curva também sobe, mais devagar: balanças **69,6 % →
-87,0 %** e durômetro **76,9 % → 94,9 %** nos essenciais. Média dos 5 reais: **80,3 % → 96,4 %**.
-Achar os padrões desses dois ainda é fraco (cada um tem um jeito próprio de escrever a tabela e só
-há um certificado de cada) — por isso, quando não lê a validade, o programa avisa em amarelo e deixa
-o parecer **PENDENTE**, em vez de aprovar sozinho.
+For the laboratories that appear rarely the curve also rises, more slowly: scales **69.6% → 87.0%** and hardness
+tester **76.9% → 94.9%** on essential fields. Average over the 5 real ones: **80.3% → 96.4%**. Finding the standards
+for those two is still weak (each writes the table in its own way and there is only one certificate from each), so
+when it cannot read the validity, the program warns in yellow and leaves the verdict **PENDING** instead of
+approving on its own.
 
 </details>
 
 > [!NOTE]
-> Medir também achou um defeito na leitura: o carimbo "ESTE CERTIFICADO FOI ANALISADO" enganava a
-> detecção de folha de cabeça para baixo. Depois de corrigir, esse escaneado foi de ~30 % para 96 %.
+> Measuring also found a reading defect: the "ESTE CERTIFICADO FOI ANALISADO" stamp was fooling the upside-down page
+> detection. After the fix, that scan went from ~30% to 96%.
 
-## 🔏 Assinatura digital do PDF aprovado
+## 🔏 Digital signature of the approved PDF
 
-Ao aprovar, o PDF sai **carimbado e lacrado**: uma impressão digital (hash) do arquivo inteiro é
-assinada e gravada dentro do próprio PDF. Se o arquivo for alterado depois, o Adobe Reader avisa
-"o documento foi alterado". O certificado é próprio (gratuito, criado uma vez, fora do Git): prova
-que o PDF não foi alterado, sem validade legal fora da empresa. (0.14.0)
+On approval, the PDF comes out **stamped and sealed**: a fingerprint (hash) of the whole file is signed and stored
+inside the PDF itself. If the file is changed afterwards, Adobe Reader warns that "the document has been modified".
+The certificate is self-issued (free, created once, kept out of Git): it proves the PDF was not changed, with no
+legal validity outside the company. (0.14.0)
 
-## 🛠️ Tecnologias
+## 🛠️ Technologies
 
-| Tecnologia | Aplicação no projeto |
+| Technology | Use in the project |
 |---|---|
-| Python | Linguagem de todo o projeto. |
-| scikit-learn | Modelo de machine learning (regressão logística): aprende o que cada palavra é. Gratuito, roda no computador. |
-| reportlab | Escreve os PDFs digitais dos certificados fictícios. |
-| pypdfium2 | Transforma o PDF em imagem (para o "escaneado") e lê o texto do PDF. |
-| Pillow | Imita o scanner: giro, ruído, desfoque e compressão JPEG. |
-| RapidOCR (ONNX) | OCR local e gratuito: lê os certificados escaneados, palavra por palavra, com a confiança de cada uma. |
-| pyHanko | Assinatura digital do PDF aprovado (lacre contra alteração), com certificado próprio. |
-| PySide6 (Qt) | Interface desktop: a folha com os checks, o parecer, a correção pela tela e o retreino com um clique. |
-| pytest + ruff | Testes automáticos com certificados fictícios e padronização do código. |
-| Git + GitHub | Uma branch e um pull request por etapa; decisões registradas em ADRs. |
-| Claude Code | Desenvolvimento assistido por IA, com o autor definindo e aprovando cada etapa. |
+| Python | Language for the whole project. |
+| scikit-learn | Machine learning model (logistic regression): learns what each word is. Free, runs on the computer. |
+| reportlab | Writes the digital PDFs of the fictitious certificates. |
+| pypdfium2 | Turns the PDF into an image (for the "scan") and reads the PDF's text. |
+| Pillow | Imitates the scanner: rotation, noise, blur and JPEG compression. |
+| RapidOCR (ONNX) | Local, free OCR: reads the scanned certificates word by word, with the confidence of each one. |
+| pyHanko | Digital signature of the approved PDF (tamper seal), with a self-issued certificate. |
+| PySide6 (Qt) | Desktop interface: the page with the check marks, the verdict, on-screen correction and one-click retraining. |
+| pytest + ruff | Automated tests with fictitious certificates and code standardization. |
+| Git + GitHub | One branch and one pull request per stage; decisions recorded in ADRs. |
+| Claude Code | AI-assisted development, with the author defining and approving each stage. |
 
-Decisões de arquitetura: [`docs/decisoes/`](docs/decisoes/).
+Architecture decisions (in Portuguese): [`docs/decisoes/`](docs/decisoes/).
 
-## 🗺️ Roteiro
+## 🗺️ Roadmap
 
-- [x] Etapa 0 — Fundação (estrutura, versão, testes, decisões de arquitetura)
-- [x] Etapa 1 — Gerador de certificados fictícios (5 laboratórios, digital e "escaneado") com gabarito anotado
-- [x] Etapa 2 — Leitura do PDF: texto direto e OCR (palavras com posição e confiança)
-- [x] Etapa 3 — Machine learning: encontrar os campos; acerto medido em treino × teste e em laboratório que o modelo nunca viu
-- [x] Etapa 4 — Conferência com o plano: erro ± U dentro da tolerância (parecer só quando há certeza)
-- [x] Aprendizado com o uso — o modelo aprende com certificados reais corrigidos (acerto nos essenciais: 70 % → 92 %; na 0.8.0, laboratório principal 85 % → 100 %)
-- [x] Interface — abrir, ver os checks, corrigir e reaprender pela tela
-- [x] Colunas "Erro Máximo" e "Critério de aceitação", comparador cadastro × certificado e Erro ± U igual ao do sistema de calibração (0.7.0)
-- [x] Validade dos padrões — conferir que cada padrão usado estava válido no dia da calibração (0.8.0)
-- [x] Conferência de conta e goniômetro — o número só vale se fecha a conta; graus e minutos lidos e mostrados como no certificado (0.9.0)
-- [x] Registro de cada análise — quem, quando, o que foi lido e corrigido, com Lixeira; a correção só ensina depois de registrada (0.10.0)
-- [x] Aprovação final pelo responsável, com carimbo digital e os checks no PDF (0.11.0)
-- [x] PDF com mais de uma folha — ler só as folhas necessárias (0.12.0)
-- [x] Saída para o sistema de calibração: os pontos entram sozinhos na calibração (0.13.0)
-- [x] Assinatura digital do PDF aprovado — lacre contra alteração (0.14.0)
-- [x] Em funcionamento no sistema de calibração: botão "Preencher os pontos com IA" na Nova calibração (sistema 1.4.0)
-- [ ] Etapa 5 — Teste com certificados reais (só os números de acerto aparecem aqui)
-- [ ] Previsão da deriva — prever quando cada instrumento sai da tolerância e sugerir a periodicidade de calibração
+- [x] Stage 0: Foundation (structure, version, tests, architecture decisions)
+- [x] Stage 1: Fictitious certificate generator (5 laboratories, digital and "scanned") with an annotated answer key
+- [x] Stage 2: Reading the PDF: direct text and OCR (words with position and confidence)
+- [x] Stage 3: Machine learning: finding the fields; accuracy measured on train × test and on a laboratory the model
+  has never seen
+- [x] Stage 4: Checking against the plan: error ± U within the tolerance (verdict only when certain)
+- [x] Learning from use: the model learns from corrected real certificates (essential fields: 70% → 92%; in 0.8.0,
+  main laboratory 85% → 100%)
+- [x] Interface: open, see the check marks, correct and relearn on screen
+- [x] "Maximum Error" and "Acceptance criterion" columns, registry × certificate comparison and Error ± U matching
+  the calibration system (0.7.0)
+- [x] Reference standard validity: check that each standard used was valid on the calibration date (0.8.0)
+- [x] Calculation check and protractor: a number only counts if the calculation closes; degrees and minutes read and
+  shown as on the certificate (0.9.0)
+- [x] Log of each analysis: who, when, what was read and corrected, with a Recycle bin; a correction only teaches
+  once recorded (0.10.0)
+- [x] Final approval by the person in charge, with a digital stamp and the check marks on the PDF (0.11.0)
+- [x] PDFs with more than one page: read only the pages needed (0.12.0)
+- [x] Output to the calibration system: the points go into the calibration automatically (0.13.0)
+- [x] Digital signature of the approved PDF: tamper seal (0.14.0)
+- [x] In operation in the calibration system: "Fill in the points with AI" button in New calibration (system 1.4.0)
+- [ ] Stage 5: Test with real certificates (only the accuracy figures appear here)
+- [ ] Drift prediction: predict when each instrument will go out of tolerance and suggest the calibration interval
 
 ---
 
 <p align="center">
-  <b>Projeto de estudo de machine learning aplicado à metrologia: aprender, medir o acerto e mostrar
-  a evolução — com dados 100% fictícios.</b>
+  <b>Machine learning study project applied to metrology: learn, measure accuracy and show the progress, with 100%
+  fictitious data.</b>
+</p>
+
+<p align="center">
+  🌐 <a href="README.pt-BR.md">Ler esta página em português</a>
 </p>
