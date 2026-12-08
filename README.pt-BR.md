@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-  ✅ <b>Em funcionamento</b> dentro do <a href="https://github.com/jcesarmph-ui/SistemaCalibracao">Sistema
+  ✅ <b>Em funcionamento</b> dentro do <a href="https://github.com/jcesarmph-ui/Gestao-de-Calibracao">Sistema
   de Gestão de Calibração</a> (versão 1.4.0): ao registrar uma calibração, o botão
   <b>"Preencher os pontos com IA"</b> lê o certificado e preenche os pontos sozinho — a pessoa
   confere e salva.
@@ -64,7 +64,7 @@
 
 ## 📌 Visão Geral
 
-Este projeto nasceu do [**Sistema de Gestão de Calibração**](https://github.com/jcesarmph-ui/SistemaCalibracao),
+Este projeto nasceu do [**Sistema de Gestão de Calibração**](https://github.com/jcesarmph-ui/Gestao-de-Calibracao),
 um aplicativo desktop em uso corporativo. Lá, cada calibração é digitada à mão a partir do
 certificado do laboratório. A pergunta deste projeto é: **é possível uma IA gratuita, rodando no
 próprio computador, ler o certificado e conferir sozinha?**

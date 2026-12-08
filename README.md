@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-  ✅ <b>In operation</b> inside the <a href="https://github.com/jcesarmph-ui/SistemaCalibracao">Calibration
+  ✅ <b>In operation</b> inside the <a href="https://github.com/jcesarmph-ui/Gestao-de-Calibracao">Calibration
   Management System</a> (version 1.4.0): when a calibration is recorded, the <b>"Fill in the points with AI"</b>
   button reads the certificate and fills in the points automatically; the user checks and saves.
 </p>
@@ -63,7 +63,7 @@
 
 ## 📌 Overview
 
-This project grew out of the [**Calibration Management System**](https://github.com/jcesarmph-ui/SistemaCalibracao),
+This project grew out of the [**Calibration Management System**](https://github.com/jcesarmph-ui/Gestao-de-Calibracao),
 a desktop application in corporate use. There, each calibration is typed in by hand from the laboratory's
 certificate. This project's question is: **can a free AI, running on the computer itself, read the certificate and
 check it on its own?**
