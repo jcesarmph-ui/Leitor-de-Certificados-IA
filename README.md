@@ -87,28 +87,9 @@ registra o que melhorou — mesmo quando ele erra.
 | Um padrão do laboratório vencido invalida a calibração, e isso passa despercebido. | O modelo lê a tabela de **padrões** e a data da calibração. | Padrão vencido no dia da calibração deixa o parecer **pendente**. |
 | IA paga e envio de documentos para a nuvem. | **scikit-learn** e OCR **locais e gratuitos**. | Nenhum dado sai do computador, custo zero. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-mindmap
-  root((Leitor de Certificados))
-    Dados de treino
-      Certificados fictícios
-      Vários laboratórios inventados
-      Digital e escaneado
-      Gabarito com as respostas
-    Leitura
-      Texto do PDF
-      OCR
-    Machine learning
-      scikit-learn
-      Treino e teste
-      Acerto medido
-    Conferência
-      Tolerância
-      Incerteza U
-      Validade dos padrões
-      Parecer sugerido
-```
+<p align="center">
+  <img src="docs/img/mm_README_1.svg" alt="Diagrama 1"/>
+</p>
 
 ---
 
@@ -181,32 +162,9 @@ mindmap
 
 ## 🧠 Como vai funcionar
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    PDF["📄 Certificado<br/>(PDF)"] --> T{"Tem texto?"}
-    T -->|"Sim (digital)"| X["Texto direto"]
-    T -->|"Não (escaneado)"| O["OCR"]
-    X --> M["🤖 Modelo de ML<br/>acha os campos"]
-    O --> M
-    M --> C["📐 Confere com o plano<br/>erro ± U na tolerância?"]
-    C --> R["✅ / ❌ por ponto"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class PDF cor0
-    class T cor1
-    class X cor2
-    class O cor3
-    class M cor4
-    class C cor5
-    class R cor6
-```
+<p align="center">
+  <img src="docs/img/mm_README_2.svg" alt="Diagrama 2"/>
+</p>
 
 Um modelo de machine learning **aprende com exemplos que têm resposta**. Por isso o projeto começa
 gerando certificados fictícios junto com o **gabarito** (o que o modelo deveria encontrar). Parte
@@ -402,24 +360,9 @@ não der para comparar, aparece um aviso amarelo — o parecer continua vindo da
   erro, a incerteza e o resultado, mais a data, os padrões, a decisão e o PDF carimbado.
 - **Um só aprendizado para todos**: as correções de qualquer pessoa ensinam o mesmo modelo.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    S[Sistema de calibração] -- abre o PDF --> L[Leitor]
-    L -- confere e a pessoa decide --> R[Saída: pontos + decisão + PDF]
-    R -- preenche --> S
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class S cor0
-    class L cor1
-    class R cor2
-```
+<p align="center">
+  <img src="docs/img/mm_README_3.svg" alt="Diagrama 3"/>
+</p>
 </details>
 
 <details>
@@ -436,30 +379,9 @@ flowchart LR
   padrões há** (uma linha por padrão) e se **cada validade está em dia** na data da calibração;
   o código do padrão não importa. Entende também validades como "fev/30" e "02/30".
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    F1[Folha 1] --> P{Faltou ponto<br/>ou padrão?}
-    P -- não --> C[Conferir]
-    P -- sim --> F2[Próxima folha]
-    F2 --> T{Traz o que<br/>faltou?}
-    T -- sim --> J[Junta embaixo] --> P
-    T -- não --> P
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class F1 cor0
-    class P cor1
-    class C cor2
-    class F2 cor3
-    class T cor4
-    class J cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_4.svg" alt="Diagrama 4"/>
+</p>
 </details>
 
 <details>
@@ -585,14 +507,9 @@ vem primeiro:
 <sub>Média de 9 certificados reais desse laboratório, cada um escondido do treino (até 6
 combinações sorteadas por quantidade). Só os números vão para o GitHub.</sub>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-xychart-beta
-    title "Essenciais certos x certificados reais corrigidos"
-    x-axis ["0", "1", "2", "4", "8", "10"]
-    y-axis "acerto (%)" 70 --> 100
-    line [77.4, 84.5, 88.2, 91.1, 94.4, 96.2]
-```
+<p align="center">
+  <img src="docs/img/mm_README_5.svg" alt="Diagrama 5"/>
+</p>
 
 Nos laboratórios que aparecem pouco (um certificado de cada) a curva também sobe: balanças
 **69,6 % → 82,6 %** e durômetro **76,9 % → 94,9 %** nos essenciais. Média dos 11 reais:
@@ -625,14 +542,9 @@ Quase todos os certificados do dia a dia vêm de um mesmo laboratório, por isso
 <sub>Média de 3 certificados reais desse laboratório (2 digitais e 1 escaneado), cada um escondido do treino. Como são do mesmo laboratório, um ajuda o
 outro — é exatamente o que acontece no uso. Só os números vão para o GitHub.</sub>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-xychart-beta
-    title "Essenciais certos x certificados reais corrigidos"
-    x-axis ["0", "1", "2", "3", "4"]
-    y-axis "acerto (%)" 80 --> 100
-    line [85.0, 91.5, 95.0, 98.2, 100]
-```
+<p align="center">
+  <img src="docs/img/mm_README_6.svg" alt="Diagrama 6"/>
+</p>
 
 Nos laboratórios que aparecem pouco a curva também sobe, mais devagar: balanças **69,6 % →
 87,0 %** e durômetro **76,9 % → 94,9 %** nos essenciais. Média dos 5 reais: **80,3 % → 96,4 %**.

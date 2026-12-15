@@ -90,28 +90,9 @@ improved, even when it gets things wrong.
 | An expired laboratory reference standard invalidates the calibration, and that goes unnoticed. | The model reads the **reference standards** table and the calibration date. | A standard expired on the calibration date makes the verdict **pending**. |
 | Paid AI and sending documents to the cloud. | **scikit-learn** and OCR that are **local and free**. | No data leaves the computer, zero cost. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-mindmap
-  root((Certificate Reader))
-    Training data
-      Fictitious certificates
-      Several made-up laboratories
-      Digital and scanned
-      Answer key
-    Reading
-      PDF text
-      OCR
-    Machine learning
-      scikit-learn
-      Train and test
-      Measured accuracy
-    Checking
-      Tolerance
-      Uncertainty U
-      Reference standard validity
-      Suggested verdict
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_1.svg" alt="Diagram 1"/>
+</p>
 
 ---
 
@@ -184,32 +165,9 @@ mindmap
 
 ## 🧠 How it works
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    PDF["📄 Certificate<br/>(PDF)"] --> T{"Has text?"}
-    T -->|"Yes (digital)"| X["Text directly"]
-    T -->|"No (scanned)"| O["OCR"]
-    X --> M["🤖 ML model<br/>finds the fields"]
-    O --> M
-    M --> C["📐 Checks against the plan<br/>error ± U within tolerance?"]
-    C --> R["✅ / ❌ per point"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class PDF cor0
-    class T cor1
-    class X cor2
-    class O cor3
-    class M cor4
-    class C cor5
-    class R cor6
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_2.svg" alt="Diagram 2"/>
+</p>
 
 A machine learning model **learns from examples that have answers**. That is why the project starts by generating
 fictitious certificates together with the **answer key** (what the model should find). Part of them is used to
@@ -398,24 +356,9 @@ cannot be compared, a yellow warning appears; the verdict still comes from the t
   uncertainty and the result, plus the date, the reference standards, the decision and the stamped PDF.
 - **A single learning for everyone**: anyone's corrections teach the same model.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    S[Calibration system] -- opens the PDF --> L[Reader]
-    L -- checks and the user decides --> R[Output: points + decision + PDF]
-    R -- fills in --> S
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class S cor0
-    class L cor1
-    class R cor2
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_3.svg" alt="Diagram 3"/>
+</p>
 </details>
 
 <details>
@@ -431,30 +374,9 @@ flowchart LR
   many standards there are** (one row per standard) and whether **each validity is current** on the calibration
   date; the standard's code does not matter. It also understands validities such as "fev/30" and "02/30".
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    F1[Page 1] --> P{Point or standard<br/>missing?}
-    P -- no --> C[Check]
-    P -- yes --> F2[Next page]
-    F2 --> T{Does it bring what<br/>was missing?}
-    T -- yes --> J[Append below] --> P
-    T -- no --> P
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class F1 cor0
-    class P cor1
-    class C cor2
-    class F2 cor3
-    class T cor4
-    class J cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_4.svg" alt="Diagram 4"/>
+</p>
 </details>
 
 <details>
@@ -576,14 +498,9 @@ them in degrees and minutes, and one scan), so it comes first:
 <sub>Average over 9 real certificates from that laboratory, each hidden from training (up to 6 random combinations
 per quantity). Only the figures go to GitHub.</sub>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-xychart-beta
-    title "Essential fields correct x corrected real certificates"
-    x-axis ["0", "1", "2", "4", "8", "10"]
-    y-axis "accuracy (%)" 70 --> 100
-    line [77.4, 84.5, 88.2, 91.1, 94.4, 96.2]
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_5.svg" alt="Diagram 5"/>
+</p>
 
 For the laboratories that appear rarely (one certificate each) the curve also rises: scales **69.6% → 82.6%** and
 hardness tester **76.9% → 94.9%** on essential fields. Average over the 11 real ones: **76.6% → 94.9%**.
@@ -615,14 +532,9 @@ Almost all day-to-day certificates come from the same laboratory, so it comes fi
 Since they come from the same laboratory, one helps the other, which is exactly what happens in use. Only the
 figures go to GitHub.</sub>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-xychart-beta
-    title "Essential fields correct x corrected real certificates"
-    x-axis ["0", "1", "2", "3", "4"]
-    y-axis "accuracy (%)" 80 --> 100
-    line [85.0, 91.5, 95.0, 98.2, 100]
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_6.svg" alt="Diagram 6"/>
+</p>
 
 For the laboratories that appear rarely the curve also rises, more slowly: scales **69.6% → 87.0%** and hardness
 tester **76.9% → 94.9%** on essential fields. Average over the 5 real ones: **80.3% → 96.4%**. Finding the standards
