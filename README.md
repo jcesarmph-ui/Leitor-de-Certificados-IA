@@ -8,7 +8,12 @@
 
 ---
 
-# Leitor de Certificados com IA
+<img width="100%" src="docs/img/lc_pt_hero.svg" alt="Leitor de Certificados"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Cada+ponto+da+tabela+ganha+um+check%3BL%C3%AA+PDF+digital+e+escaneado+com+OCR%3BConfere+a+validade+dos+padr%C3%B5es%3BAprende+com+cada+corre%C3%A7%C3%A3o" alt=""/>
+</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -62,6 +67,8 @@
 
 ---
 
+<img width="100%" src="docs/img/lc_pt_sec_1.svg" alt=""/>
+
 ## 📌 Visão Geral
 
 Este projeto nasceu do [**Sistema de Gestão de Calibração**](https://github.com/jcesarmph-ui/Gestao-de-Calibracao),
@@ -81,6 +88,7 @@ registra o que melhorou — mesmo quando ele erra.
 | IA paga e envio de documentos para a nuvem. | **scikit-learn** e OCR **locais e gratuitos**. | Nenhum dado sai do computador, custo zero. |
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 mindmap
   root((Leitor de Certificados))
     Dados de treino
@@ -104,15 +112,20 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/lc_pt_sec_2.svg" alt=""/>
+
 ## ⏱️ Impacto: antes × depois
 
 | Tarefa | ⏳ Antes | ⚡ Depois | 📉 Ganho |
 |---|---|---|---|
 | Análise crítica de um certificado de calibração | ~6 min | ~30 s | ≈ **92%** menos tempo (12× mais rápido) |
 
+> [!NOTE]
 > Tempos em **médias estimadas** por tarefa.
 
 ---
+
+<img width="100%" src="docs/img/lc_pt_sec_3.svg" alt=""/>
 
 ## 📸 Telas
 
@@ -121,25 +134,55 @@ mindmap
 > para as fotos. Nenhum dado real aparece aqui.
 
 <p align="center">
-  <img src="docs/telas/01_aprovado.png" alt="Certificado conferido: aprovado" width="100%"/>
-  <br/><i>Certificado nunca visto pelo modelo: cada ponto da tabela ganha um check, e o painel mostra o código achado, a faixa (lida × plano) e a conta erro ± U × tolerância.</i>
+  <img width="100%" src="docs/img/lc_pt_tela_1.svg" alt="Certificado conferido: aprovado"/><br/>
+  <img width="100%" src="docs/telas/01_aprovado.png" alt="Certificado conferido: aprovado"/><br/>
+  <sub><i>Certificado nunca visto pelo modelo: cada ponto da tabela ganha um check, e o painel mostra o código achado, a faixa (lida × plano) e a conta erro ± U × tolerância.</i></sub>
 </p>
-
-| | |
-|---|---|
-| ![Analisando](docs/telas/02_analisando.png) | ![Conta do ponto](docs/telas/03_conta_do_ponto.png) |
-| *Analisando um escaneado: uma faixa de "raio X" percorre a folha enquanto o OCR lê; é possível cancelar.* | *Clique num ponto: a conta completa e a certeza do modelo em cada número.* |
-| ![Reprovado](docs/telas/04_reprovado_escaneado.png) | ![Corrigir](docs/telas/05_corrigir.png) |
-| *Escaneado com pontos fora da tolerância: ✗ vermelho na folha e na tabela.* | *Modo Corrigir: clicar numa palavra corrige o rótulo ou o texto; o que não pode ser lido (ex.: código a caneta) pode ser digitado à mão.* |
 
 <p align="center">
-  <img src="docs/telas/06_padrao_vencido.png" alt="Padrão vencido" width="100%"/>
-  <br/><i>Versão 0.8.0: os pontos passam, mas um padrão estava vencido no dia da calibração — ✗ vermelho no padrão (folha e caixa "Padrões"), motivo em vermelho e parecer pendente.</i>
+  <img width="100%" src="docs/img/lc_pt_tela_2.svg" alt="Analisando"/><br/>
+  <img width="100%" src="docs/telas/02_analisando.png" alt="Analisando"/><br/>
+  <sub><i>Analisando um escaneado: uma faixa de "raio X" percorre a folha enquanto o OCR lê; é possível cancelar.</i></sub>
 </p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_pt_tela_3.svg" alt="Conta do ponto"/><br/>
+  <img width="100%" src="docs/telas/03_conta_do_ponto.png" alt="Conta do ponto"/><br/>
+  <sub><i>Clique num ponto: a conta completa e a certeza do modelo em cada número.</i></sub>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_pt_tela_4.svg" alt="Reprovado"/><br/>
+  <img width="100%" src="docs/telas/04_reprovado_escaneado.png" alt="Reprovado"/><br/>
+  <sub><i>Escaneado com pontos fora da tolerância: ✗ vermelho na folha e na tabela.</i></sub>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_pt_tela_5.svg" alt="Corrigir"/><br/>
+  <img width="100%" src="docs/telas/05_corrigir.png" alt="Corrigir"/><br/>
+  <sub><i>Modo Corrigir: clicar numa palavra corrige o rótulo ou o texto; o que não pode ser lido (ex.: código a caneta) pode ser digitado à mão.</i></sub>
+</p>
+
+<details>
+<summary><b>🖼️ Mais 1 telas em tamanho grande</b></summary>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_pt_tela_6.svg" alt="Padrão vencido"/><br/>
+  <img width="100%" src="docs/telas/06_padrao_vencido.png" alt="Padrão vencido"/><br/>
+  <sub><i>Versão 0.8.0: os pontos passam, mas um padrão estava vencido no dia da calibração — ✗ vermelho no padrão (folha e caixa "Padrões"), motivo em vermelho e parecer pendente.</i></sub>
+</p>
+
+</details>
+
+
+  
+
+<img width="100%" src="docs/img/lc_pt_sec_4.svg" alt=""/>
 
 ## 🧠 Como vai funcionar
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     PDF["📄 Certificado<br/>(PDF)"] --> T{"Tem texto?"}
     T -->|"Sim (digital)"| X["Texto direto"]
@@ -148,12 +191,29 @@ flowchart LR
     O --> M
     M --> C["📐 Confere com o plano<br/>erro ± U na tolerância?"]
     C --> R["✅ / ❌ por ponto"]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class PDF cor0
+    class T cor1
+    class X cor2
+    class O cor3
+    class M cor4
+    class C cor5
+    class R cor6
 ```
 
 Um modelo de machine learning **aprende com exemplos que têm resposta**. Por isso o projeto começa
 gerando certificados fictícios junto com o **gabarito** (o que o modelo deveria encontrar). Parte
 deles serve para **treinar**; a outra parte, que o modelo nunca viu, serve para **testar** e medir
 o acerto real.
+
+<img width="100%" src="docs/img/lc_pt_sec_5.svg" alt=""/>
 
 ## 🔒 Dados fictícios
 
@@ -162,6 +222,8 @@ o acerto real.
 > laboratórios, instrumentos, números e pessoas que aparecem aqui são **inventados** pelo próprio
 > projeto. Testes com certificados reais acontecem só em ambiente local, fora do repositório, e aqui aparecem apenas
 > os **números de acerto**.
+
+<img width="100%" src="docs/img/lc_pt_sec_6.svg" alt=""/>
 
 ## 🧾 Certificados fictícios
 
@@ -217,6 +279,8 @@ corrigido:
 
 </details>
 
+<img width="100%" src="docs/img/lc_pt_sec_7.svg" alt=""/>
+
 ## 👁️ Leitura do PDF
 
 A segunda etapa transforma qualquer PDF numa **lista de palavras com posição** (a mesma medida do
@@ -242,6 +306,8 @@ apóstrofo) e o nome do laboratório grudado no endereço:
 > Os fictícios são mais limpos que os escaneados reais: num teste com um escaneado real, a
 > confiança média do OCR ficou bem abaixo da dos fictícios. Por isso o gerador imita um scanner
 > mais ruim (150 dpi, mais ruído) e a etapa 5 vai mostrar o acerto real, sem esconder a diferença.
+
+<img width="100%" src="docs/img/lc_pt_sec_8.svg" alt=""/>
 
 ## 🤖 Machine learning
 
@@ -270,6 +336,8 @@ da caixa do gabarito com o rótulo certo.</sub>
 > que entendia. As pistas numéricas e de pedaços de letras subiram esse número sem alterar o teste. O
 > que ainda erra é estrutura que nenhum laboratório de treino tinha — a cura é **mais variedade**:
 > cada tipo novo de certificado entra no treino e o modelo é medido de novo.
+
+<img width="100%" src="docs/img/lc_pt_sec_9.svg" alt=""/>
 
 ## ✅ Conferência com o plano
 
@@ -335,10 +403,22 @@ não der para comparar, aparece um aviso amarelo — o parecer continua vindo da
 - **Um só aprendizado para todos**: as correções de qualquer pessoa ensinam o mesmo modelo.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     S[Sistema de calibração] -- abre o PDF --> L[Leitor]
     L -- confere e a pessoa decide --> R[Saída: pontos + decisão + PDF]
     R -- preenche --> S
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class S cor0
+    class L cor1
+    class R cor2
 ```
 </details>
 
@@ -357,6 +437,7 @@ flowchart LR
   o código do padrão não importa. Entende também validades como "fev/30" e "02/30".
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     F1[Folha 1] --> P{Faltou ponto<br/>ou padrão?}
     P -- não --> C[Conferir]
@@ -364,6 +445,20 @@ flowchart LR
     F2 --> T{Traz o que<br/>faltou?}
     T -- sim --> J[Junta embaixo] --> P
     T -- não --> P
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class F1 cor0
+    class P cor1
+    class C cor2
+    class F2 cor3
+    class T cor4
+    class J cor5
 ```
 </details>
 
@@ -400,6 +495,8 @@ flowchart LR
 > **aprendizado com o uso**: certificados reais entram, a pessoa corrige o que foi lido errado e o
 > modelo é retreinado — o acerto sobe com o tempo.
 
+<img width="100%" src="docs/img/lc_pt_sec_10.svg" alt=""/>
+
 ## 📅 Validade dos padrões
 
 Todo certificado lista os **padrões** que o laboratório usou. Se algum estava **vencido no dia da
@@ -435,6 +532,8 @@ a aprovar sem saber. Numa 1ª versão ele só avisava, e um certificado com padr
 aprovado (119 de 150 certos, **1 decisão errada**); com a regra nova, **nenhuma decisão errada**.
 O caminho para tirar os pendentes é o **aprendizado com o uso** (abaixo): com certificados reais
 corrigidos do laboratório principal, os padrões chegam a **100 %**.</sub>
+
+<img width="100%" src="docs/img/lc_pt_sec_11.svg" alt=""/>
 
 ## 🌱 Aprendizado com o uso
 
@@ -487,6 +586,7 @@ vem primeiro:
 combinações sorteadas por quantidade). Só os números vão para o GitHub.</sub>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 xychart-beta
     title "Essenciais certos x certificados reais corrigidos"
     x-axis ["0", "1", "2", "4", "8", "10"]
@@ -526,6 +626,7 @@ Quase todos os certificados do dia a dia vêm de um mesmo laboratório, por isso
 outro — é exatamente o que acontece no uso. Só os números vão para o GitHub.</sub>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 xychart-beta
     title "Essenciais certos x certificados reais corrigidos"
     x-axis ["0", "1", "2", "3", "4"]
@@ -545,12 +646,16 @@ o parecer **PENDENTE**, em vez de aprovar sozinho.
 > Medir também achou um defeito na leitura: o carimbo "ESTE CERTIFICADO FOI ANALISADO" enganava a
 > detecção de folha de cabeça para baixo. Depois de corrigir, esse escaneado foi de ~30 % para 96 %.
 
+<img width="100%" src="docs/img/lc_pt_sec_12.svg" alt=""/>
+
 ## 🔏 Assinatura digital do PDF aprovado
 
 Ao aprovar, o PDF sai **carimbado e lacrado**: uma impressão digital (hash) do arquivo inteiro é
 assinada e gravada dentro do próprio PDF. Se o arquivo for alterado depois, o Adobe Reader avisa
 "o documento foi alterado". O certificado é próprio (gratuito, criado uma vez, fora do Git): prova
 que o PDF não foi alterado, sem validade legal fora da empresa. (0.14.0)
+
+<img width="100%" src="docs/img/lc_pt_sec_13.svg" alt=""/>
 
 ## 🛠️ Tecnologias
 
@@ -569,6 +674,8 @@ que o PDF não foi alterado, sem validade legal fora da empresa. (0.14.0)
 | Claude Code | Desenvolvimento assistido por IA, com o autor definindo e aprovando cada etapa. |
 
 Decisões de arquitetura: [`docs/decisoes/`](docs/decisoes/).
+
+<img width="100%" src="docs/img/lc_pt_sec_14.svg" alt=""/>
 
 ## 🗺️ Roteiro
 
@@ -600,4 +707,8 @@ Decisões de arquitetura: [`docs/decisoes/`](docs/decisoes/).
 
 <p align="center">
   🌐 <a href="README.en.md">Read this page in English</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_rodape.svg" alt=""/>
 </p>

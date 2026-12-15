@@ -8,7 +8,12 @@
 
 ---
 
-# AI Certificate Reader
+<img width="100%" src="docs/img/lc_en_hero.svg" alt="Certificate Reader"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Every+table+point+gets+a+check%3BReads+digital+and+scanned+PDFs+with+OCR%3BChecks+the+validity+of+the+standards%3BLearns+from+every+correction" alt=""/>
+</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -61,6 +66,8 @@
 
 ---
 
+<img width="100%" src="docs/img/lc_en_sec_1.svg" alt=""/>
+
 ## 📌 Overview
 
 This project grew out of the [**Calibration Management System**](https://github.com/jcesarmph-ui/Gestao-de-Calibracao),
@@ -84,6 +91,7 @@ improved, even when it gets things wrong.
 | Paid AI and sending documents to the cloud. | **scikit-learn** and OCR that are **local and free**. | No data leaves the computer, zero cost. |
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 mindmap
   root((Certificate Reader))
     Training data
@@ -107,15 +115,20 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/lc_en_sec_2.svg" alt=""/>
+
 ## ⏱️ Impact: Before × After
 
 | Task | ⏳ Before | ⚡ After | 📉 Gain |
 |---|---|---|---|
 | Critical review of one calibration certificate | ~6 min | ~30 s | ≈ **92%** less time (12× faster) |
 
+> [!NOTE]
 > Times are **estimated averages** per task.
 
 ---
+
+<img width="100%" src="docs/img/lc_en_sec_3.svg" alt=""/>
 
 ## 📸 Screens
 
@@ -124,25 +137,55 @@ mindmap
 > screenshots. No real data appears here.
 
 <p align="center">
-  <img src="docs/telas/01_aprovado.png" alt="Certificate checked: pass" width="100%"/>
-  <br/><i>A certificate the model has never seen: each row of the table gets a check mark, and the panel shows the code found, the range (read × plan) and the error ± U × tolerance calculation.</i>
+  <img width="100%" src="docs/img/lc_en_tela_1.svg" alt="Certificate checked: pass"/><br/>
+  <img width="100%" src="docs/telas/01_aprovado.png" alt="Certificate checked: pass"/><br/>
+  <sub><i>A certificate the model has never seen: each row of the table gets a check mark, and the panel shows the code found, the range (read × plan) and the error ± U × tolerance calculation.</i></sub>
 </p>
-
-| | |
-|---|---|
-| ![Analyzing](docs/telas/02_analisando.png) | ![Point calculation](docs/telas/03_conta_do_ponto.png) |
-| *Analyzing a scan: an "X-ray" band sweeps the page while the OCR reads; it can be canceled.* | *Click a point: the full calculation and the model's confidence in each number.* |
-| ![Fail](docs/telas/04_reprovado_escaneado.png) | ![Correct](docs/telas/05_corrigir.png) |
-| *Scan with points outside the tolerance: red ✗ on the page and in the table.* | *Correct mode: clicking a word corrects its label or text; what cannot be read (e.g., a handwritten code) can be typed in by hand.* |
 
 <p align="center">
-  <img src="docs/telas/06_padrao_vencido.png" alt="Expired reference standard" width="100%"/>
-  <br/><i>Version 0.8.0: the points pass, but a reference standard had expired on the calibration date: red ✗ on the standard (page and "Standards" box), reason in red and verdict pending.</i>
+  <img width="100%" src="docs/img/lc_en_tela_2.svg" alt="Analyzing"/><br/>
+  <img width="100%" src="docs/telas/02_analisando.png" alt="Analyzing"/><br/>
+  <sub><i>Analyzing a scan: an "X-ray" band sweeps the page while the OCR reads; it can be canceled.</i></sub>
 </p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_en_tela_3.svg" alt="Point calculation"/><br/>
+  <img width="100%" src="docs/telas/03_conta_do_ponto.png" alt="Point calculation"/><br/>
+  <sub><i>Click a point: the full calculation and the model's confidence in each number.</i></sub>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_en_tela_4.svg" alt="Fail"/><br/>
+  <img width="100%" src="docs/telas/04_reprovado_escaneado.png" alt="Fail"/><br/>
+  <sub><i>Scan with points outside the tolerance: red ✗ on the page and in the table.</i></sub>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_en_tela_5.svg" alt="Correct"/><br/>
+  <img width="100%" src="docs/telas/05_corrigir.png" alt="Correct"/><br/>
+  <sub><i>Correct mode: clicking a word corrects its label or text; what cannot be read (e.g., a handwritten code) can be typed in by hand.</i></sub>
+</p>
+
+<details>
+<summary><b>🖼️ 1 more screens in large size</b></summary>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_en_tela_6.svg" alt="Expired reference standard"/><br/>
+  <img width="100%" src="docs/telas/06_padrao_vencido.png" alt="Expired reference standard"/><br/>
+  <sub><i>Version 0.8.0: the points pass, but a reference standard had expired on the calibration date: red ✗ on the standard (page and "Standards" box), reason in red and verdict pending.</i></sub>
+</p>
+
+</details>
+
+
+  
+
+<img width="100%" src="docs/img/lc_en_sec_4.svg" alt=""/>
 
 ## 🧠 How it works
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     PDF["📄 Certificate<br/>(PDF)"] --> T{"Has text?"}
     T -->|"Yes (digital)"| X["Text directly"]
@@ -151,11 +194,28 @@ flowchart LR
     O --> M
     M --> C["📐 Checks against the plan<br/>error ± U within tolerance?"]
     C --> R["✅ / ❌ per point"]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class PDF cor0
+    class T cor1
+    class X cor2
+    class O cor3
+    class M cor4
+    class C cor5
+    class R cor6
 ```
 
 A machine learning model **learns from examples that have answers**. That is why the project starts by generating
 fictitious certificates together with the **answer key** (what the model should find). Part of them is used to
 **train**; the other part, which the model has never seen, is used to **test** and measure the real accuracy.
+
+<img width="100%" src="docs/img/lc_en_sec_5.svg" alt=""/>
 
 ## 🔒 Fictitious data
 
@@ -163,6 +223,8 @@ fictitious certificates together with the **answer key** (what the model should 
 > This repository is public and **contains no real certificate**. All certificates, laboratories, instruments,
 > numbers and people that appear here are **made up** by the project itself. Tests with real certificates happen
 > only locally, outside the repository, and only the **accuracy figures** appear here.
+
+<img width="100%" src="docs/img/lc_en_sec_6.svg" alt=""/>
 
 ## 🧾 Fictitious certificates
 
@@ -216,6 +278,8 @@ where it sits on the page**, also in the skewed version. That is what the model 
 
 </details>
 
+<img width="100%" src="docs/img/lc_en_sec_7.svg" alt=""/>
+
 ## 👁️ Reading the PDF
 
 The second stage turns any PDF into a **list of words with their positions** (in the same units as the answer
@@ -241,6 +305,8 @@ name stuck to the address:
 > The fictitious scans are cleaner than real ones: in a test with a real scan, the average OCR confidence was well
 > below that of the fictitious ones. That is why the generator imitates a worse scanner (150 dpi, more noise), and
 > stage 5 will show the real accuracy, without hiding the difference.
+
+<img width="100%" src="docs/img/lc_en_sec_8.svg" alt=""/>
 
 ## 🤖 Machine learning
 
@@ -268,6 +334,8 @@ key box with the right label.</sub>
 > understanding. The numeric and character-fragment clues raised that number without changing the test. What it
 > still gets wrong are structures no training laboratory had; the cure is **more variety**: each new type of
 > certificate goes into training and the model is measured again.
+
+<img width="100%" src="docs/img/lc_en_sec_9.svg" alt=""/>
 
 ## ✅ Checking against the plan
 
@@ -331,10 +399,22 @@ cannot be compared, a yellow warning appears; the verdict still comes from the t
 - **A single learning for everyone**: anyone's corrections teach the same model.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     S[Calibration system] -- opens the PDF --> L[Reader]
     L -- checks and the user decides --> R[Output: points + decision + PDF]
     R -- fills in --> S
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class S cor0
+    class L cor1
+    class R cor2
 ```
 </details>
 
@@ -352,6 +432,7 @@ flowchart LR
   date; the standard's code does not matter. It also understands validities such as "fev/30" and "02/30".
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     F1[Page 1] --> P{Point or standard<br/>missing?}
     P -- no --> C[Check]
@@ -359,6 +440,20 @@ flowchart LR
     F2 --> T{Does it bring what<br/>was missing?}
     T -- yes --> J[Append below] --> P
     T -- no --> P
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class F1 cor0
+    class P cor1
+    class C cor2
+    class F2 cor3
+    class T cor4
+    class J cor5
 ```
 </details>
 
@@ -395,6 +490,8 @@ flowchart LR
 > use**: real certificates come in, the person corrects what was misread and the model is retrained, so accuracy
 > rises over time.
 
+<img width="100%" src="docs/img/lc_en_sec_10.svg" alt=""/>
+
 ## 📅 Reference standard validity
 
 Every certificate lists the **reference standards** the laboratory used. If any was **expired on the calibration
@@ -428,6 +525,8 @@ without knowing. In a first version it only warned, and a certificate with an ex
 of 150 correct, **1 wrong decision**); with the new rule, **no wrong decisions**. The way to clear the pending
 items is **learning from use** (below): with corrected real certificates from the main laboratory, standards reach
 **100%**.</sub>
+
+<img width="100%" src="docs/img/lc_en_sec_11.svg" alt=""/>
 
 ## 🌱 Learning from use
 
@@ -478,6 +577,7 @@ them in degrees and minutes, and one scan), so it comes first:
 per quantity). Only the figures go to GitHub.</sub>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 xychart-beta
     title "Essential fields correct x corrected real certificates"
     x-axis ["0", "1", "2", "4", "8", "10"]
@@ -516,6 +616,7 @@ Since they come from the same laboratory, one helps the other, which is exactly 
 figures go to GitHub.</sub>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 xychart-beta
     title "Essential fields correct x corrected real certificates"
     x-axis ["0", "1", "2", "3", "4"]
@@ -535,12 +636,16 @@ approving on its own.
 > Measuring also found a reading defect: the "ESTE CERTIFICADO FOI ANALISADO" stamp was fooling the upside-down page
 > detection. After the fix, that scan went from ~30% to 96%.
 
+<img width="100%" src="docs/img/lc_en_sec_12.svg" alt=""/>
+
 ## 🔏 Digital signature of the approved PDF
 
 On approval, the PDF comes out **stamped and sealed**: a fingerprint (hash) of the whole file is signed and stored
 inside the PDF itself. If the file is changed afterwards, Adobe Reader warns that "the document has been modified".
 The certificate is self-issued (free, created once, kept out of Git): it proves the PDF was not changed, with no
 legal validity outside the company. (0.14.0)
+
+<img width="100%" src="docs/img/lc_en_sec_13.svg" alt=""/>
 
 ## 🛠️ Technologies
 
@@ -559,6 +664,8 @@ legal validity outside the company. (0.14.0)
 | Claude Code | AI-assisted development, with the author defining and approving each stage. |
 
 Architecture decisions (in Portuguese): [`docs/decisoes/`](docs/decisoes/).
+
+<img width="100%" src="docs/img/lc_en_sec_14.svg" alt=""/>
 
 ## 🗺️ Roadmap
 
@@ -595,4 +702,8 @@ Architecture decisions (in Portuguese): [`docs/decisoes/`](docs/decisoes/).
 
 <p align="center">
   🌐 <a href="README.md">Ler esta página em português</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/lc_rodape.svg" alt=""/>
 </p>
